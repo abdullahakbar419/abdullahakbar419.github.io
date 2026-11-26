@@ -1,169 +1,384 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio Abdullah Akbar — PHP & Laravel Developer, Database Engineer (MySQL & PostgreSQL), ArcGIS Web Layer Integrator, dan Staff IT Quality Assurance Institution Universitas Pakuan." />
-  <meta name="theme-color" content="#090B10" />
-  <title>Abdullah Akbar — PHP &amp; Laravel Developer | Staff IT</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio Abdullah Akbar — PHP & Laravel Developer, Database Engineer (MySQL & PostgreSQL), ArcGIS Web Layer Integrator, dan Staff IT Quality Assurance Institution Universitas Pakuan."
+    />
+    <meta name="theme-color" content="#090B10" />
+    <title>Abdullah Akbar — PHP &amp; Laravel Developer | Staff IT</title>
 
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
-</head>
-<body>
-  <!-- Scroll Progress Bar -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Interactive Topographic & GIS Canvas Background -->
-  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
-  <div class="bg-vignette" aria-hidden="true"></div>
+    <!-- Interactive Topographic & GIS Canvas Background -->
+    <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-vignette" aria-hidden="true"></div>
 
-  <!-- Custom Cursor Ring (Pointer Fine Only) -->
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <!-- Custom Cursor Ring (Pointer Fine Only) -->
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
-  <!-- Floating Navigation -->
-  <header class="site-header" id="siteHeader">
-    <nav class="nav-container" aria-label="Primary Navigation">
-      <a href="#hero" class="brand" aria-label="Abdullah Akbar Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
-            <rect width="64" height="64" rx="16" fill="currentColor" fill-opacity="0.08"/>
-            <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#navGrad)" stroke-width="2.5"/>
-            <path d="M16 46L26.5 18H31.5L42 46H36.6L34.3 39.4H23.7L21.4 46H16ZM25.2 34.8H32.8L29 23.9L25.2 34.8Z" fill="currentColor"/>
-            <circle cx="47" cy="43" r="4.5" fill="#10B981"/>
-            <defs>
-              <linearGradient id="navGrad" x1="0" y1="0" x2="64" y2="64">
-                <stop stop-color="#FF4D3D"/>
-                <stop offset="1" stop-color="#10B981"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <strong>Abdullah</strong><span>.dev</span>
-        </span>
-      </a>
+    <!-- Floating Navigation -->
+    <header class="site-header" id="siteHeader">
+      <nav class="nav-container" aria-label="Primary Navigation">
+        <a href="#hero" class="brand" aria-label="Abdullah Akbar Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+              <rect
+                width="64"
+                height="64"
+                rx="16"
+                fill="currentColor"
+                fill-opacity="0.08"
+              />
+              <rect
+                x="2"
+                y="2"
+                width="60"
+                height="60"
+                rx="14"
+                stroke="url(#navGrad)"
+                stroke-width="2.5"
+              />
+              <path
+                d="M16 46L26.5 18H31.5L42 46H36.6L34.3 39.4H23.7L21.4 46H16ZM25.2 34.8H32.8L29 23.9L25.2 34.8Z"
+                fill="currentColor"
+              />
+              <circle cx="47" cy="43" r="4.5" fill="#10B981" />
+              <defs>
+                <linearGradient id="navGrad" x1="0" y1="0" x2="64" y2="64">
+                  <stop stop-color="#FF4D3D" />
+                  <stop offset="1" stop-color="#10B981" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>AKUBOT</strong><span>.dev</span>
+          </span>
+        </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about" class="nav-link" data-i18n="nav.about">Tentang</a></li>
-        <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Keahlian</a></li>
-        <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Proyek</a></li>
-        <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Pengalaman</a></li>
-        <li><a href="#certifications" class="nav-link" data-i18n="nav.certs">Sertifikasi</a></li>
-        <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Kontak</a></li>
-      </ul>
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#about" class="nav-link" data-i18n="nav.about">Tentang</a>
+          </li>
+          <li>
+            <a href="#skills" class="nav-link" data-i18n="nav.skills"
+              >Keahlian</a
+            >
+          </li>
+          <li>
+            <a href="#projects" class="nav-link" data-i18n="nav.projects"
+              >Proyek</a
+            >
+          </li>
+          <li>
+            <a href="#experience" class="nav-link" data-i18n="nav.experience"
+              >Pengalaman</a
+            >
+          </li>
+          <li>
+            <a href="#certifications" class="nav-link" data-i18n="nav.certs"
+              >Sertifikasi</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-i18n="nav.contact"
+              >Kontak</a
+            >
+          </li>
+        </ul>
 
-      <div class="nav-actions">
-        <button type="button" class="icon-pill" id="langToggle" aria-label="Ganti bahasa" title="Switch ID / EN">
-          <span class="lang-code">ID</span>
-        </button>
-        <button type="button" class="icon-pill" id="themeToggle" aria-label="Ganti tema terang atau gelap" title="Toggle Theme">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <a href="#contact" class="btn btn-sm btn-primary nav-cta" data-i18n="nav.hire">Hubungi Saya</a>
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Buka menu navigasi" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <div class="mobile-drawer-inner">
-      <a href="#about" class="mobile-link" data-i18n="nav.about">Tentang</a>
-      <a href="#skills" class="mobile-link" data-i18n="nav.skills">Keahlian</a>
-      <a href="#projects" class="mobile-link" data-i18n="nav.projects">Proyek</a>
-      <a href="#experience" class="mobile-link" data-i18n="nav.experience">Pengalaman</a>
-      <a href="#certifications" class="mobile-link" data-i18n="nav.certs">Sertifikasi</a>
-      <a href="#contact" class="mobile-link" data-i18n="nav.contact">Kontak</a>
-    </div>
-  </div>
-
-  <main>
-    <!-- HERO SECTION -->
-    <section id="hero" class="hero section">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-badge reveal">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.badge">Staff IT @ Quality Assurance Institution, Universitas Pakuan</span>
-          </div>
-
-          <h1 class="hero-title reveal" style="--delay: 80ms">
-            <span class="greeting" data-i18n="hero.greeting">Halo, saya</span>
-            <span class="name-gradient">Abdullah Akbar</span>
-          </h1>
-
-          <div class="hero-role reveal" style="--delay: 140ms">
-            <span class="role-prefix">&gt;_</span>
-            <span class="typed-role" id="typedRole">PHP &amp; Laravel Developer</span>
-            <span class="typed-cursor" aria-hidden="true">|</span>
-          </div>
-
-          <p class="hero-summary reveal" style="--delay: 200ms" data-i18n="hero.summary">
-            Developer berusia <strong>25 tahun</strong> dengan fokus utama pada ekosistem <strong>PHP, Laravel, MySQL, &amp; PostgreSQL</strong>. Berpengalaman membangun sistem web produksi, integrasi layer titik lokasi <strong>ArcGIS ke website</strong>, serta menjaga kualitas sistem informasi institusi pendidikan selama lebih dari 2 tahun.
-          </p>
-
-          <div class="hero-actions reveal" style="--delay: 260ms">
-            <a href="#projects" class="btn btn-primary magnetic" data-magnetic>
-              <span data-i18n="hero.ctaProjects">Lihat Karya Live</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="#contact" class="btn btn-glass magnetic" data-magnetic>
-              <span data-i18n="hero.ctaContact">Mari Berkolaborasi</span>
-            </a>
-          </div>
-
-          <div class="hero-meta reveal" style="--delay: 320ms">
-            <div class="social-pills">
-              <a href="https://github.com/abdullahakbar419" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Abdullah Akbar">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                <span>GitHub</span>
-              </a>
-              <a href="https://www.linkedin.com/in/abdullah-akbar-878907171" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Abdullah Akbar">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                <span>LinkedIn</span>
-              </a>
-              <a href="https://www.instagram.com/abdullahakbar_27/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram Abdullah Akbar">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-                <span>@abdullahakbar_27</span>
-              </a>
-            </div>
-            <div class="live-coords" title="Live GIS Coordinate Tracker">
-              <span class="coord-dot"></span>
-              <code id="coordReadout">LAT -6.5971° · LNG 106.8060°</code>
-            </div>
-          </div>
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-pill"
+            id="langToggle"
+            aria-label="Ganti bahasa"
+            title="Switch ID / EN"
+          >
+            <span class="lang-code">ID</span>
+          </button>
+          <button
+            type="button"
+            class="icon-pill"
+            id="themeToggle"
+            aria-label="Ganti tema terang atau gelap"
+            title="Toggle Theme"
+          >
+            <svg
+              class="icon-sun"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon-moon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+          <a
+            href="#contact"
+            class="btn btn-sm btn-primary nav-cta"
+            data-i18n="nav.hire"
+            >Hubungi Saya</a
+          >
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="mobileToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
+      </nav>
+    </header>
 
-        <!-- Interactive Developer Workbench Card -->
-        <div class="hero-visual reveal" style="--delay: 180ms">
-          <div class="workbench-card" data-tilt>
-            <div class="workbench-header">
-              <div class="window-dots" aria-hidden="true">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-              </div>
-              <div class="workbench-tabs" role="tablist" aria-label="Developer Preview Tabs">
-                <button type="button" class="wb-tab active" role="tab" aria-selected="true" data-tab="profile">Developer.php</button>
-                <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="artisan">artisan</button>
-                <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="gis">arcgis.geojson</button>
-              </div>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <a href="#about" class="mobile-link" data-i18n="nav.about">Tentang</a>
+        <a href="#skills" class="mobile-link" data-i18n="nav.skills"
+          >Keahlian</a
+        >
+        <a href="#projects" class="mobile-link" data-i18n="nav.projects"
+          >Proyek</a
+        >
+        <a href="#experience" class="mobile-link" data-i18n="nav.experience"
+          >Pengalaman</a
+        >
+        <a href="#certifications" class="mobile-link" data-i18n="nav.certs"
+          >Sertifikasi</a
+        >
+        <a href="#contact" class="mobile-link" data-i18n="nav.contact"
+          >Kontak</a
+        >
+      </div>
+    </div>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section id="hero" class="hero section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="status-badge reveal">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.badge"
+                >Staff IT @ Quality Assurance Institution, Universitas
+                Pakuan</span
+              >
             </div>
 
-            <div class="workbench-body">
-              <!-- Tab 1: PHP / Laravel Class -->
-              <div class="wb-panel active" id="panel-profile" role="tabpanel">
-<pre class="code-block"><code><span class="tok-kw">&lt;?php</span>
+            <h1 class="hero-title reveal" style="--delay: 80ms">
+              <span class="greeting" data-i18n="hero.greeting">Halo, saya</span>
+              <span class="name-gradient">Abdullah Akbar</span>
+            </h1>
+
+            <div class="hero-role reveal" style="--delay: 140ms">
+              <span class="role-prefix">&gt;_</span>
+              <span class="typed-role" id="typedRole"
+                >PHP &amp; Laravel Developer</span
+              >
+              <span class="typed-cursor" aria-hidden="true">|</span>
+            </div>
+
+            <p
+              class="hero-summary reveal"
+              style="--delay: 200ms"
+              data-i18n="hero.summary"
+            >
+              Developer berusia <strong>25 tahun</strong> dengan fokus utama
+              pada ekosistem
+              <strong>PHP, Laravel, MySQL, &amp; PostgreSQL</strong>.
+              Berpengalaman membangun sistem web produksi, integrasi layer titik
+              lokasi <strong>ArcGIS ke website</strong>, serta menjaga kualitas
+              sistem informasi institusi pendidikan selama lebih dari 2 tahun.
+            </p>
+
+            <div class="hero-actions reveal" style="--delay: 260ms">
+              <a
+                href="#projects"
+                class="btn btn-primary magnetic"
+                data-magnetic
+              >
+                <span data-i18n="hero.ctaProjects">Lihat Karya Live</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-glass magnetic" data-magnetic>
+                <span data-i18n="hero.ctaContact">Mari Berkolaborasi</span>
+              </a>
+            </div>
+
+            <div class="hero-meta reveal" style="--delay: 320ms">
+              <div class="social-pills">
+                <a
+                  href="https://github.com/abdullahakbar419"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                  aria-label="GitHub Abdullah Akbar"
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+                    />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/abdullah-akbar-878907171"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                  aria-label="LinkedIn Abdullah Akbar"
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                    />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/abdullahakbar_27/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                  aria-label="Instagram Abdullah Akbar"
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
+                    />
+                  </svg>
+                  <span>@abdullahakbar_27</span>
+                </a>
+              </div>
+              <div class="live-coords" title="Live GIS Coordinate Tracker">
+                <span class="coord-dot"></span>
+                <code id="coordReadout">LAT -6.5971° · LNG 106.8060°</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Developer Workbench Card -->
+          <div class="hero-visual reveal" style="--delay: 180ms">
+            <div class="workbench-card" data-tilt>
+              <div class="workbench-header">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <div
+                  class="workbench-tabs"
+                  role="tablist"
+                  aria-label="Developer Preview Tabs"
+                >
+                  <button
+                    type="button"
+                    class="wb-tab active"
+                    role="tab"
+                    aria-selected="true"
+                    data-tab="profile"
+                  >
+                    Developer.php
+                  </button>
+                  <button
+                    type="button"
+                    class="wb-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-tab="artisan"
+                  >
+                    artisan
+                  </button>
+                  <button
+                    type="button"
+                    class="wb-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-tab="gis"
+                  >
+                    arcgis.geojson
+                  </button>
+                </div>
+              </div>
+
+              <div class="workbench-body">
+                <!-- Tab 1: PHP / Laravel Class -->
+                <div class="wb-panel active" id="panel-profile" role="tabpanel">
+                  <pre
+                    class="code-block"
+                  ><code><span class="tok-kw">&lt;?php</span>
 
 <span class="tok-kw">namespace</span> <span class="tok-ns">App\Portfolio</span>;
 
@@ -184,732 +399,1405 @@
         ];
     }
 }</code></pre>
-              </div>
-
-              <!-- Tab 2: Laravel Artisan Interactive Output -->
-              <div class="wb-panel" id="panel-artisan" role="tabpanel">
-                <div class="terminal-view">
-                  <div class="term-line"><span class="term-prompt">abdullah@unpak:~$</span> php artisan portfolio:status</div>
-                  <div class="term-out">
-                    <div class="term-row"><span class="badge-ok">ONLINE</span> <span>primeastaacademy.my.id</span> <span class="term-dim">Laravel · MySQL</span></div>
-                    <div class="term-row"><span class="badge-ok">ONLINE</span> <span>keuangan.primeastaacademy.my.id</span> <span class="term-dim">Finance System</span></div>
-                    <div class="term-row"><span class="badge-info">ACTIVE</span> <span>Universitas Pakuan · QA Institution</span> <span class="term-dim">2+ Years</span></div>
-                    <div class="term-row"><span class="badge-warn">CERT</span> <span>Microsoft (MTA) &amp; Codepolitan</span> <span class="term-dim">Verified</span></div>
-                  </div>
-                  <div class="term-line"><span class="term-prompt">abdullah@unpak:~$</span> <span class="term-cmd" id="artisanHint">php artisan migrate --database=pgsql</span></div>
-                  <div class="term-quick">
-                    <button type="button" class="term-chip" data-cmd="stack">db:show</button>
-                    <button type="button" class="term-chip" data-cmd="gis">gis:layers</button>
-                    <button type="button" class="term-chip" data-cmd="certs">certs:list</button>
-                  </div>
-                  <div class="term-dynamic" id="artisanDynamic"></div>
                 </div>
-              </div>
 
-              <!-- Tab 3: ArcGIS Mini Preview -->
-              <div class="wb-panel" id="panel-gis" role="tabpanel">
-                <div class="hero-gis-preview">
-                  <div class="gis-mini-header">
-                    <span>ArcGIS → Web Layer Preview</span>
-                    <span class="gis-tag">WGS 84 · EPSG:4326</span>
-                  </div>
-                  <svg class="gis-svg" viewBox="0 0 360 190" fill="none" aria-label="Visualisasi layer titik lokasi ArcGIS">
-                    <!-- Grid -->
-                    <g stroke="rgba(148,163,184,0.14)" stroke-width="1">
-                      <line x1="0" y1="38" x2="360" y2="38"/>
-                      <line x1="0" y1="76" x2="360" y2="76"/>
-                      <line x1="0" y1="114" x2="360" y2="114"/>
-                      <line x1="0" y1="152" x2="360" y2="152"/>
-                      <line x1="72" y1="0" x2="72" y2="190"/>
-                      <line x1="144" y1="0" x2="144" y2="190"/>
-                      <line x1="216" y1="0" x2="216" y2="190"/>
-                      <line x1="288" y1="0" x2="288" y2="190"/>
-                    </g>
-                    <!-- Contour curves -->
-                    <path d="M-10 140 C 70 110, 120 160, 210 110 C 275 74, 320 100, 370 65" stroke="rgba(16,185,129,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
-                    <path d="M-10 90 C 80 60, 145 95, 225 58 C 285 32, 330 48, 370 30" stroke="rgba(255,77,61,0.25)" stroke-width="1.5"/>
-                    <!-- Polygon zone -->
-                    <polygon points="95,126 168,72 252,96 226,154 128,158" fill="rgba(16,185,129,0.10)" stroke="#10B981" stroke-width="1.2"/>
-                    <!-- Connecting vectors -->
-                    <polyline points="95,126 168,72 252,96 296,52" stroke="rgba(244,246,250,0.35)" stroke-width="1.2" stroke-dasharray="3 3"/>
-                    <!-- Points -->
-                    <g class="gis-point">
-                      <circle cx="168" cy="72" r="12" fill="rgba(16,185,129,0.22)"/>
-                      <circle cx="168" cy="72" r="5" fill="#10B981"/>
-                    </g>
-                    <g class="gis-point">
-                      <circle cx="252" cy="96" r="10" fill="rgba(255,77,61,0.24)"/>
-                      <circle cx="252" cy="96" r="4.5" fill="#FF4D3D"/>
-                    </g>
-                    <g class="gis-point">
-                      <circle cx="95" cy="126" r="9" fill="rgba(245,158,11,0.24)"/>
-                      <circle cx="95" cy="126" r="4" fill="#F59E0B"/>
-                    </g>
-                    <g class="gis-point">
-                      <circle cx="296" cy="52" r="9" fill="rgba(16,185,129,0.22)"/>
-                      <circle cx="296" cy="52" r="4" fill="#10B981"/>
-                    </g>
-                    <text x="179" y="68" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">PT-01 · QA Hub</text>
-                    <text x="200" y="114" fill="#FCA5A5" font-size="9" font-family="JetBrains Mono, monospace">PT-02 · Web Layer</text>
-                  </svg>
-                  <div class="gis-mini-footer">
-                    <span>4 Point Features Loaded</span>
-                    <a href="#projects" class="gis-jump">Coba Demo Layer →</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Floating micro badges -->
-            <div class="floating-chip chip-laravel" aria-hidden="true">
-              <span class="chip-dot red"></span> Laravel · PHP
-            </div>
-            <div class="floating-chip chip-db" aria-hidden="true">
-              <span class="chip-dot emerald"></span> PostgreSQL &amp; MySQL
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tech Stack Infinite Marquee -->
-      <div class="marquee-wrap" aria-hidden="true">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <span>PHP</span><i>•</i>
-            <span>Laravel</span><i>•</i>
-            <span>MySQL</span><i>•</i>
-            <span>PostgreSQL</span><i>•</i>
-            <span>ArcGIS Point Mapping</span><i>•</i>
-            <span>Web GIS Layers</span><i>•</i>
-            <span>Java</span><i>•</i>
-            <span>Spring Boot</span><i>•</i>
-            <span>Node.js</span><i>•</i>
-            <span>IT Quality Assurance</span><i>•</i>
-            <span>Microsoft MTA</span><i>•</i>
-            <span>Codepolitan</span><i>•</i>
-          </div>
-          <div class="marquee-group">
-            <span>PHP</span><i>•</i>
-            <span>Laravel</span><i>•</i>
-            <span>MySQL</span><i>•</i>
-            <span>PostgreSQL</span><i>•</i>
-            <span>ArcGIS Point Mapping</span><i>•</i>
-            <span>Web GIS Layers</span><i>•</i>
-            <span>Java</span><i>•</i>
-            <span>Spring Boot</span><i>•</i>
-            <span>Node.js</span><i>•</i>
-            <span>IT Quality Assurance</span><i>•</i>
-            <span>Microsoft MTA</span><i>•</i>
-            <span>Codepolitan</span><i>•</i>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- METRICS + ABOUT BENTO SECTION -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="about.eyebrow">01 / PROFIL SINGKAT</span>
-          <h2 class="section-title" data-i18n="about.title">Membangun Sistem Web yang Andal, Terstruktur, dan Berdampak</h2>
-        </div>
-
-        <div class="about-bento">
-          <!-- Narrative Card -->
-          <article class="bento-card bento-story spotlight-card reveal">
-            <div class="bento-tag" data-i18n="about.storyTag">Tentang Saya</div>
-            <h3 data-i18n="about.storyHeading">Backend Engineer dengan Latar Belakang QA Institusi &amp; Integrasi Spasial</h3>
-            <p data-i18n="about.storyP1">
-              Saya <strong>Abdullah Akbar</strong> (25 tahun), seorang pengembang web yang mengandalkan <strong>PHP &amp; Laravel</strong> bersama basis data relasional <strong>MySQL</strong> dan <strong>PostgreSQL</strong> untuk membangun aplikasi yang stabil, rapi, dan mudah dikembangkan.
-            </p>
-            <p data-i18n="about.storyP2">
-              Saat ini saya bekerja di <strong>Universitas Pakuan</strong> sebagai <strong>Staff IT di Departemen Quality Assurance Institution</strong> selama lebih dari 2 tahun dan sedang menuju tahun ke-3. Peran ini melatih saya dalam ketelitian data, reliabilitas sistem informasi, dan tata kelola teknologi di lingkungan akademik.
-            </p>
-            <p data-i18n="about.storyP3">
-              Di luar ekosistem PHP, saya pernah mempelajari <strong>Java &amp; Spring Boot</strong>, mulai mengeksplorasi <strong>Node.js</strong>, serta berpengalaman mengolah <strong>titik point lokasi di ArcGIS</strong> lalu mengintegrasikan layernya langsung ke dalam website.
-            </p>
-          </article>
-
-          <!-- Metric Cards -->
-          <div class="bento-metrics">
-            <div class="bento-card metric-card spotlight-card reveal" style="--delay: 80ms">
-              <div class="metric-value"><span class="counter" data-target="2">0</span><span class="accent-coral">+</span></div>
-              <div class="metric-label" data-i18n="metrics.exp">Tahun Staff IT</div>
-              <div class="metric-sub" data-i18n="metrics.expSub">Menuju tahun ke-3 di Univ. Pakuan</div>
-            </div>
-
-            <div class="bento-card metric-card spotlight-card reveal" style="--delay: 140ms">
-              <div class="metric-value"><span class="counter" data-target="25">0</span></div>
-              <div class="metric-label" data-i18n="metrics.age">Tahun Usia</div>
-              <div class="metric-sub" data-i18n="metrics.ageSub">Fokus bertumbuh di Backend &amp; Web</div>
-            </div>
-
-            <div class="bento-card metric-card spotlight-card reveal" style="--delay: 200ms">
-              <div class="metric-value"><span class="counter" data-target="2">0</span><span class="accent-emerald"> Live</span></div>
-              <div class="metric-label" data-i18n="metrics.live">Proyek Produksi</div>
-              <div class="metric-sub">Prime Asta Academy &amp; Keuangan</div>
-            </div>
-
-            <div class="bento-card metric-card spotlight-card reveal" style="--delay: 260ms">
-              <div class="metric-value"><span class="accent-amber">MTA</span></div>
-              <div class="metric-label" data-i18n="metrics.cert">Sertifikasi Resmi</div>
-              <div class="metric-sub">Microsoft &amp; Codepolitan</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS MATRIX SECTION -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-head section-head-split reveal">
-          <div>
-            <span class="eyebrow" data-i18n="skills.eyebrow">02 / STACK &amp; KEAHLIAN</span>
-            <h2 class="section-title" data-i18n="skills.title">Teknologi yang Saya Gunakan &amp; Pelajari</h2>
-          </div>
-
-          <div class="filter-bar" role="tablist" aria-label="Filter keahlian">
-            <button type="button" class="filter-btn active" data-filter="all" data-i18n="skills.fAll">Semua</button>
-            <button type="button" class="filter-btn" data-filter="core" data-i18n="skills.fCore">Core Stack</button>
-            <button type="button" class="filter-btn" data-filter="database" data-i18n="skills.fDb">Database</button>
-            <button type="button" class="filter-btn" data-filter="gis" data-i18n="skills.fGis">GIS &amp; Web</button>
-            <button type="button" class="filter-btn" data-filter="explored" data-i18n="skills.fExp">Eksplorasi</button>
-          </div>
-        </div>
-
-        <div class="skills-grid" id="skillsGrid">
-          <!-- PHP -->
-          <article class="skill-card spotlight-card reveal" data-category="core">
-            <div class="skill-top">
-              <div class="skill-icon icon-coral">PHP</div>
-              <span class="tier-pill tier-core" data-i18n="tier.core">Utama · Produksi</span>
-            </div>
-            <h3>PHP Modern</h3>
-            <p data-i18n="skills.php">Pengembangan logika server-side, OOP, RESTful backend, dan sistem informasi berbasis web yang stabil.</p>
-          </article>
-
-          <!-- Laravel -->
-          <article class="skill-card spotlight-card reveal" data-category="core" style="--delay: 60ms">
-            <div class="skill-top">
-              <div class="skill-icon icon-coral">LV</div>
-              <span class="tier-pill tier-core" data-i18n="tier.core">Utama · Produksi</span>
-            </div>
-            <h3>Laravel Framework</h3>
-            <p data-i18n="skills.laravel">Arsitektur MVC, Eloquent ORM, autentikasi, sistem akademik, dan modul manajemen keuangan siap produksi.</p>
-          </article>
-
-          <!-- MySQL -->
-          <article class="skill-card spotlight-card reveal" data-category="database" style="--delay: 120ms">
-            <div class="skill-top">
-              <div class="skill-icon icon-emerald">SQL</div>
-              <span class="tier-pill tier-core" data-i18n="tier.core">Utama · Produksi</span>
-            </div>
-            <h3>MySQL</h3>
-            <p data-i18n="skills.mysql">Perancangan skema relasional, query optimization, manajemen transaksi, dan administrasi database aplikasi web.</p>
-          </article>
-
-          <!-- PostgreSQL -->
-          <article class="skill-card spotlight-card reveal" data-category="database" style="--delay: 180ms">
-            <div class="skill-top">
-              <div class="skill-icon icon-emerald">PG</div>
-              <span class="tier-pill tier-core" data-i18n="tier.core">Utama · Produksi</span>
-            </div>
-            <h3>PostgreSQL</h3>
-            <p data-i18n="skills.postgres">Pengelolaan basis data relasional skala institusi dengan integritas data tinggi dan dukungan query kompleks.</p>
-          </article>
-
-          <!-- ArcGIS -->
-          <article class="skill-card spotlight-card reveal" data-category="gis" style="--delay: 60ms">
-            <div class="skill-top">
-              <div class="skill-icon icon-cyan">GIS</div>
-              <span class="tier-pill tier-gis" data-i18n="tier.gis">Spasial · Terintegrasi</span>
-            </div>
-            <h3>ArcGIS &amp; Web Layer Mapping</h3>
-            <p data-i18n="skills.arcgis">Pembuatan titik point lokasi pada ArcGIS serta integrasi layer peta spasial secara langsung ke antarmuka website.</p>
-          </article>
-
-          <!-- Java & Spring Boot -->
-          <article class="skill-card spotlight-card reveal" data-category="explored" style="--delay: 120ms">
-            <div class="skill-top">
-              <div class="skill-icon icon-amber">JV</div>
-              <span class="tier-pill tier-learned" data-i18n="tier.learned">Pernah Dipelajari</span>
-            </div>
-            <h3>Java &amp; Spring Boot</h3>
-            <p data-i18n="skills.java">Memahami konsep OOP ketat pada Java serta struktur dasar pengembangan layanan backend menggunakan Spring Boot.</p>
-          </article>
-
-          <!-- Node.js -->
-          <article class="skill-card spotlight-card reveal" data-category="explored" style="--delay: 180ms">
-            <div class="skill-top">
-              <div class="skill-icon icon-slate">JS</div>
-              <span class="tier-pill tier-exploring" data-i18n="tier.exploring">Dasar · Eksplorasi</span>
-            </div>
-            <h3>Node.js</h3>
-            <p data-i18n="skills.node">Pernah mempelajari dasar ekosistem JavaScript server-side sebagai wawasan tambahan di luar stack PHP/Laravel.</p>
-          </article>
-
-          <!-- QA Institution IT -->
-          <article class="skill-card spotlight-card reveal" data-category="core" style="--delay: 240ms">
-            <div class="skill-top">
-              <div class="skill-icon icon-coral">QA</div>
-              <span class="tier-pill tier-core" data-i18n="tier.inst">2+ Tahun · Aktif</span>
-            </div>
-            <h3>IT Quality Assurance System</h3>
-            <p data-i18n="skills.qa">Pengelolaan data mutu, pemeliharaan sistem informasi, dan dukungan operasional IT di lembaga penjaminan mutu.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="projects.eyebrow">03 / KARYA &amp; PROYEK</span>
-          <h2 class="section-title" data-i18n="projects.title">Proyek Produksi &amp; Eksplorasi GIS</h2>
-          <p class="section-desc" data-i18n="projects.desc">Aplikasi nyata yang telah berjalan di produksi serta visualisasi interaktif dari pengalaman integrasi layer ArcGIS ke website.</p>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1: Prime Asta Academy -->
-          <article class="project-card spotlight-card reveal" data-tilt>
-            <div class="project-preview preview-academy">
-              <div class="browser-chrome">
-                <div class="chrome-dots"><span></span><span></span><span></span></div>
-                <div class="chrome-url">https://primeastaacademy.my.id</div>
-                <span class="live-badge"><i class="live-dot"></i> LIVE</span>
-              </div>
-              <div class="mockup-body mockup-academy">
-                <div class="mock-nav">
-                  <div class="mock-logo">Prime Asta <span>Academy</span></div>
-                  <div class="mock-pills"><span></span><span></span><span></span></div>
-                </div>
-                <div class="mock-hero">
-                  <div class="mock-tag">Platform Edukasi &amp; Pelatihan</div>
-                  <div class="mock-title">Portal Akademi &amp; Manajemen Pembelajaran</div>
-                  <div class="mock-bars">
-                    <div class="m-card">
-                      <span class="m-kpi">Program</span>
-                      <span class="m-bar w-80"></span>
-                      <span class="m-bar w-50"></span>
+                <!-- Tab 2: Laravel Artisan Interactive Output -->
+                <div class="wb-panel" id="panel-artisan" role="tabpanel">
+                  <div class="terminal-view">
+                    <div class="term-line">
+                      <span class="term-prompt">abdullah@unpak:~$</span> php
+                      artisan portfolio:status
                     </div>
-                    <div class="m-card">
-                      <span class="m-kpi">Peserta</span>
-                      <span class="m-bar w-70 accent"></span>
-                      <span class="m-bar w-40"></span>
+                    <div class="term-out">
+                      <div class="term-row">
+                        <span class="badge-ok">ONLINE</span>
+                        <span>primeastaacademy.my.id</span>
+                        <span class="term-dim">Laravel · MySQL</span>
+                      </div>
+                      <div class="term-row">
+                        <span class="badge-ok">ONLINE</span>
+                        <span>keuangan.primeastaacademy.my.id</span>
+                        <span class="term-dim">Finance System</span>
+                      </div>
+                      <div class="term-row">
+                        <span class="badge-info">ACTIVE</span>
+                        <span>Universitas Pakuan · QA Institution</span>
+                        <span class="term-dim">2+ Years</span>
+                      </div>
+                      <div class="term-row">
+                        <span class="badge-warn">CERT</span>
+                        <span>Microsoft (MTA) &amp; Codepolitan</span>
+                        <span class="term-dim">Verified</span>
+                      </div>
+                    </div>
+                    <div class="term-line">
+                      <span class="term-prompt">abdullah@unpak:~$</span>
+                      <span class="term-cmd" id="artisanHint"
+                        >php artisan migrate --database=pgsql</span
+                      >
+                    </div>
+                    <div class="term-quick">
+                      <button type="button" class="term-chip" data-cmd="stack">
+                        db:show
+                      </button>
+                      <button type="button" class="term-chip" data-cmd="gis">
+                        gis:layers
+                      </button>
+                      <button type="button" class="term-chip" data-cmd="certs">
+                        certs:list
+                      </button>
+                    </div>
+                    <div class="term-dynamic" id="artisanDynamic"></div>
+                  </div>
+                </div>
+
+                <!-- Tab 3: ArcGIS Mini Preview -->
+                <div class="wb-panel" id="panel-gis" role="tabpanel">
+                  <div class="hero-gis-preview">
+                    <div class="gis-mini-header">
+                      <span>ArcGIS → Web Layer Preview</span>
+                      <span class="gis-tag">WGS 84 · EPSG:4326</span>
+                    </div>
+                    <svg
+                      class="gis-svg"
+                      viewBox="0 0 360 190"
+                      fill="none"
+                      aria-label="Visualisasi layer titik lokasi ArcGIS"
+                    >
+                      <!-- Grid -->
+                      <g stroke="rgba(148,163,184,0.14)" stroke-width="1">
+                        <line x1="0" y1="38" x2="360" y2="38" />
+                        <line x1="0" y1="76" x2="360" y2="76" />
+                        <line x1="0" y1="114" x2="360" y2="114" />
+                        <line x1="0" y1="152" x2="360" y2="152" />
+                        <line x1="72" y1="0" x2="72" y2="190" />
+                        <line x1="144" y1="0" x2="144" y2="190" />
+                        <line x1="216" y1="0" x2="216" y2="190" />
+                        <line x1="288" y1="0" x2="288" y2="190" />
+                      </g>
+                      <!-- Contour curves -->
+                      <path
+                        d="M-10 140 C 70 110, 120 160, 210 110 C 275 74, 320 100, 370 65"
+                        stroke="rgba(16,185,129,0.28)"
+                        stroke-width="1.5"
+                        stroke-dasharray="4 4"
+                      />
+                      <path
+                        d="M-10 90 C 80 60, 145 95, 225 58 C 285 32, 330 48, 370 30"
+                        stroke="rgba(255,77,61,0.25)"
+                        stroke-width="1.5"
+                      />
+                      <!-- Polygon zone -->
+                      <polygon
+                        points="95,126 168,72 252,96 226,154 128,158"
+                        fill="rgba(16,185,129,0.10)"
+                        stroke="#10B981"
+                        stroke-width="1.2"
+                      />
+                      <!-- Connecting vectors -->
+                      <polyline
+                        points="95,126 168,72 252,96 296,52"
+                        stroke="rgba(244,246,250,0.35)"
+                        stroke-width="1.2"
+                        stroke-dasharray="3 3"
+                      />
+                      <!-- Points -->
+                      <g class="gis-point">
+                        <circle
+                          cx="168"
+                          cy="72"
+                          r="12"
+                          fill="rgba(16,185,129,0.22)"
+                        />
+                        <circle cx="168" cy="72" r="5" fill="#10B981" />
+                      </g>
+                      <g class="gis-point">
+                        <circle
+                          cx="252"
+                          cy="96"
+                          r="10"
+                          fill="rgba(255,77,61,0.24)"
+                        />
+                        <circle cx="252" cy="96" r="4.5" fill="#FF4D3D" />
+                      </g>
+                      <g class="gis-point">
+                        <circle
+                          cx="95"
+                          cy="126"
+                          r="9"
+                          fill="rgba(245,158,11,0.24)"
+                        />
+                        <circle cx="95" cy="126" r="4" fill="#F59E0B" />
+                      </g>
+                      <g class="gis-point">
+                        <circle
+                          cx="296"
+                          cy="52"
+                          r="9"
+                          fill="rgba(16,185,129,0.22)"
+                        />
+                        <circle cx="296" cy="52" r="4" fill="#10B981" />
+                      </g>
+                      <text
+                        x="179"
+                        y="68"
+                        fill="#E2E8F0"
+                        font-size="9"
+                        font-family="JetBrains Mono, monospace"
+                      >
+                        PT-01 · QA Hub
+                      </text>
+                      <text
+                        x="200"
+                        y="114"
+                        fill="#FCA5A5"
+                        font-size="9"
+                        font-family="JetBrains Mono, monospace"
+                      >
+                        PT-02 · Web Layer
+                      </text>
+                    </svg>
+                    <div class="gis-mini-footer">
+                      <span>4 Point Features Loaded</span>
+                      <a href="#projects" class="gis-jump">Coba Demo Layer →</a>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="project-content">
-              <div class="project-meta-row">
-                <span class="project-type" data-i18n="projects.p1Type">Web Platform · Produksi</span>
-                <span class="project-domain">primeastaacademy.my.id</span>
+              <!-- Floating micro badges -->
+              <div class="floating-chip chip-laravel" aria-hidden="true">
+                <span class="chip-dot red"></span> Laravel · PHP
               </div>
-              <h3>Prime Asta Academy</h3>
-              <p data-i18n="projects.p1Desc">
-                Website utama dan sistem informasi Prime Asta Academy yang menyajikan profil akademi, program pembelajaran, dan alur layanan digital secara terstruktur dan responsif.
+              <div class="floating-chip chip-db" aria-hidden="true">
+                <span class="chip-dot emerald"></span> PostgreSQL &amp; MySQL
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack Infinite Marquee -->
+        <div class="marquee-wrap" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span>PHP</span><i>•</i> <span>Laravel</span><i>•</i>
+              <span>MySQL</span><i>•</i> <span>PostgreSQL</span><i>•</i>
+              <span>ArcGIS Point Mapping</span><i>•</i>
+              <span>Web GIS Layers</span><i>•</i> <span>Java</span><i>•</i>
+              <span>Spring Boot</span><i>•</i> <span>Node.js</span><i>•</i>
+              <span>IT Quality Assurance</span><i>•</i>
+              <span>Microsoft MTA</span><i>•</i> <span>Codepolitan</span
+              ><i>•</i>
+            </div>
+            <div class="marquee-group">
+              <span>PHP</span><i>•</i> <span>Laravel</span><i>•</i>
+              <span>MySQL</span><i>•</i> <span>PostgreSQL</span><i>•</i>
+              <span>ArcGIS Point Mapping</span><i>•</i>
+              <span>Web GIS Layers</span><i>•</i> <span>Java</span><i>•</i>
+              <span>Spring Boot</span><i>•</i> <span>Node.js</span><i>•</i>
+              <span>IT Quality Assurance</span><i>•</i>
+              <span>Microsoft MTA</span><i>•</i> <span>Codepolitan</span
+              ><i>•</i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METRICS + ABOUT BENTO SECTION -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="about.eyebrow"
+              >01 / PROFIL SINGKAT</span
+            >
+            <h2 class="section-title" data-i18n="about.title">
+              Membangun Sistem Web yang Andal, Terstruktur, dan Berdampak
+            </h2>
+          </div>
+
+          <div class="about-bento">
+            <!-- Narrative Card -->
+            <article class="bento-card bento-story spotlight-card reveal">
+              <div class="bento-tag" data-i18n="about.storyTag">
+                Tentang Saya
+              </div>
+              <h3 data-i18n="about.storyHeading">
+                Backend Engineer dengan Latar Belakang QA Institusi &amp;
+                Integrasi Spasial
+              </h3>
+              <p data-i18n="about.storyP1">
+                Saya <strong>Abdullah Akbar</strong> (25 tahun), seorang
+                pengembang web yang mengandalkan
+                <strong>PHP &amp; Laravel</strong> bersama basis data relasional
+                <strong>MySQL</strong> dan <strong>PostgreSQL</strong> untuk
+                membangun aplikasi yang stabil, rapi, dan mudah dikembangkan.
               </p>
-              <div class="tech-tags">
-                <span>PHP</span>
-                <span>Laravel</span>
-                <span>MySQL</span>
-                <span>Responsive UI</span>
-              </div>
-              <div class="project-links">
-                <a href="https://primeastaacademy.my.id" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <span data-i18n="projects.visit">Kunjungi Website</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: Sistem Keuangan Prime Asta Academy -->
-          <article class="project-card spotlight-card reveal" data-tilt style="--delay: 100ms">
-            <div class="project-preview preview-finance">
-              <div class="browser-chrome">
-                <div class="chrome-dots"><span></span><span></span><span></span></div>
-                <div class="chrome-url">https://keuangan.primeastaacademy.my.id</div>
-                <span class="live-badge"><i class="live-dot"></i> LIVE</span>
-              </div>
-              <div class="mockup-body mockup-finance">
-                <div class="fin-top">
-                  <div class="fin-stat">
-                    <small>Arus Kas</small>
-                    <strong>Terkendali</strong>
-                  </div>
-                  <div class="fin-stat">
-                    <small>Laporan</small>
-                    <strong class="emerald">Real-Time</strong>
-                  </div>
-                </div>
-                <div class="fin-chart" aria-hidden="true">
-                  <span style="height: 44%"></span>
-                  <span style="height: 62%"></span>
-                  <span style="height: 52%"></span>
-                  <span style="height: 78%"></span>
-                  <span style="height: 68%"></span>
-                  <span style="height: 92%" class="active"></span>
-                  <span style="height: 82%"></span>
-                </div>
-                <div class="fin-rows">
-                  <div class="fin-row"><span></span><em></em></div>
-                  <div class="fin-row"><span></span><em></em></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-meta-row">
-                <span class="project-type" data-i18n="projects.p2Type">Sistem Keuangan · Produksi</span>
-                <span class="project-domain">keuangan.primeastaacademy.my.id</span>
-              </div>
-              <h3 data-i18n="projects.p2Title">Sistem Keuangan Prime Asta Academy</h3>
-              <p data-i18n="projects.p2Desc">
-                Aplikasi manajemen keuangan operasional untuk pencatatan transaksi, monitoring pembayaran, pembukuan, dan rekapitulasi laporan keuangan secara akurat dan terpusat.
+              <p data-i18n="about.storyP2">
+                Saat ini saya bekerja di
+                <strong>Universitas Pakuan</strong> sebagai
+                <strong
+                  >Staff IT di Departemen Quality Assurance Institution</strong
+                >
+                selama lebih dari 2 tahun dan sedang menuju tahun ke-3. Peran
+                ini melatih saya dalam ketelitian data, reliabilitas sistem
+                informasi, dan tata kelola teknologi di lingkungan akademik.
               </p>
-              <div class="tech-tags">
-                <span>PHP</span>
-                <span>Laravel</span>
-                <span>MySQL / PostgreSQL</span>
-                <span>Finance Reporting</span>
+              <p data-i18n="about.storyP3">
+                Di luar ekosistem PHP, saya pernah mempelajari
+                <strong>Java &amp; Spring Boot</strong>, mulai mengeksplorasi
+                <strong>Node.js</strong>, serta berpengalaman mengolah
+                <strong>titik point lokasi di ArcGIS</strong> lalu
+                mengintegrasikan layernya langsung ke dalam website.
+              </p>
+            </article>
+
+            <!-- Metric Cards -->
+            <div class="bento-metrics">
+              <div
+                class="bento-card metric-card spotlight-card reveal"
+                style="--delay: 80ms"
+              >
+                <div class="metric-value">
+                  <span class="counter" data-target="2">0</span
+                  ><span class="accent-coral">+</span>
+                </div>
+                <div class="metric-label" data-i18n="metrics.exp">
+                  Tahun Staff IT
+                </div>
+                <div class="metric-sub" data-i18n="metrics.expSub">
+                  Menuju tahun ke-3 di Univ. Pakuan
+                </div>
               </div>
-              <div class="project-links">
-                <a href="https://keuangan.primeastaacademy.my.id" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <span data-i18n="projects.visit">Kunjungi Website</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
+
+              <div
+                class="bento-card metric-card spotlight-card reveal"
+                style="--delay: 140ms"
+              >
+                <div class="metric-value">
+                  <span class="counter" data-target="25">0</span>
+                </div>
+                <div class="metric-label" data-i18n="metrics.age">
+                  Tahun Usia
+                </div>
+                <div class="metric-sub" data-i18n="metrics.ageSub">
+                  Fokus bertumbuh di Backend &amp; Web
+                </div>
+              </div>
+
+              <div
+                class="bento-card metric-card spotlight-card reveal"
+                style="--delay: 200ms"
+              >
+                <div class="metric-value">
+                  <span class="counter" data-target="2">0</span
+                  ><span class="accent-emerald"> Live</span>
+                </div>
+                <div class="metric-label" data-i18n="metrics.live">
+                  Proyek Produksi
+                </div>
+                <div class="metric-sub">Prime Asta Academy &amp; Keuangan</div>
+              </div>
+
+              <div
+                class="bento-card metric-card spotlight-card reveal"
+                style="--delay: 260ms"
+              >
+                <div class="metric-value">
+                  <span class="accent-amber">MTA</span>
+                </div>
+                <div class="metric-label" data-i18n="metrics.cert">
+                  Sertifikasi Resmi
+                </div>
+                <div class="metric-sub">Microsoft &amp; Codepolitan</div>
               </div>
             </div>
-          </article>
+          </div>
+        </div>
+      </section>
 
-          <!-- Project 3: Interactive ArcGIS → Web Layer Explorer -->
-          <article class="project-card project-card-wide spotlight-card reveal" style="--delay: 160ms">
-            <div class="gis-explorer">
-              <div class="gis-explorer-info">
+      <!-- SKILLS MATRIX SECTION -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-head section-head-split reveal">
+            <div>
+              <span class="eyebrow" data-i18n="skills.eyebrow"
+                >02 / STACK &amp; KEAHLIAN</span
+              >
+              <h2 class="section-title" data-i18n="skills.title">
+                Teknologi yang Saya Gunakan &amp; Pelajari
+              </h2>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter keahlian">
+              <button
+                type="button"
+                class="filter-btn active"
+                data-filter="all"
+                data-i18n="skills.fAll"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="core"
+                data-i18n="skills.fCore"
+              >
+                Core Stack
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="database"
+                data-i18n="skills.fDb"
+              >
+                Database
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="gis"
+                data-i18n="skills.fGis"
+              >
+                GIS &amp; Web
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="explored"
+                data-i18n="skills.fExp"
+              >
+                Eksplorasi
+              </button>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skillsGrid">
+            <!-- PHP -->
+            <article
+              class="skill-card spotlight-card reveal"
+              data-category="core"
+            >
+              <div class="skill-top">
+                <div class="skill-icon icon-coral">PHP</div>
+                <span class="tier-pill tier-core" data-i18n="tier.core"
+                  >Utama · Produksi</span
+                >
+              </div>
+              <h3>PHP Modern</h3>
+              <p data-i18n="skills.php">
+                Pengembangan logika server-side, OOP, RESTful backend, dan
+                sistem informasi berbasis web yang stabil.
+              </p>
+            </article>
+
+            <!-- Laravel -->
+            <article
+              class="skill-card spotlight-card reveal"
+              data-category="core"
+              style="--delay: 60ms"
+            >
+              <div class="skill-top">
+                <div class="skill-icon icon-coral">LV</div>
+                <span class="tier-pill tier-core" data-i18n="tier.core"
+                  >Utama · Produksi</span
+                >
+              </div>
+              <h3>Laravel Framework</h3>
+              <p data-i18n="skills.laravel">
+                Arsitektur MVC, Eloquent ORM, autentikasi, sistem akademik, dan
+                modul manajemen keuangan siap produksi.
+              </p>
+            </article>
+
+            <!-- MySQL -->
+            <article
+              class="skill-card spotlight-card reveal"
+              data-category="database"
+              style="--delay: 120ms"
+            >
+              <div class="skill-top">
+                <div class="skill-icon icon-emerald">SQL</div>
+                <span class="tier-pill tier-core" data-i18n="tier.core"
+                  >Utama · Produksi</span
+                >
+              </div>
+              <h3>MySQL</h3>
+              <p data-i18n="skills.mysql">
+                Perancangan skema relasional, query optimization, manajemen
+                transaksi, dan administrasi database aplikasi web.
+              </p>
+            </article>
+
+            <!-- PostgreSQL -->
+            <article
+              class="skill-card spotlight-card reveal"
+              data-category="database"
+              style="--delay: 180ms"
+            >
+              <div class="skill-top">
+                <div class="skill-icon icon-emerald">PG</div>
+                <span class="tier-pill tier-core" data-i18n="tier.core"
+                  >Utama · Produksi</span
+                >
+              </div>
+              <h3>PostgreSQL</h3>
+              <p data-i18n="skills.postgres">
+                Pengelolaan basis data relasional skala institusi dengan
+                integritas data tinggi dan dukungan query kompleks.
+              </p>
+            </article>
+
+            <!-- ArcGIS -->
+            <article
+              class="skill-card spotlight-card reveal"
+              data-category="gis"
+              style="--delay: 60ms"
+            >
+              <div class="skill-top">
+                <div class="skill-icon icon-cyan">GIS</div>
+                <span class="tier-pill tier-gis" data-i18n="tier.gis"
+                  >Spasial · Terintegrasi</span
+                >
+              </div>
+              <h3>ArcGIS &amp; Web Layer Mapping</h3>
+              <p data-i18n="skills.arcgis">
+                Pembuatan titik point lokasi pada ArcGIS serta integrasi layer
+                peta spasial secara langsung ke antarmuka website.
+              </p>
+            </article>
+
+            <!-- Java & Spring Boot -->
+            <article
+              class="skill-card spotlight-card reveal"
+              data-category="explored"
+              style="--delay: 120ms"
+            >
+              <div class="skill-top">
+                <div class="skill-icon icon-amber">JV</div>
+                <span class="tier-pill tier-learned" data-i18n="tier.learned"
+                  >Pernah Dipelajari</span
+                >
+              </div>
+              <h3>Java &amp; Spring Boot</h3>
+              <p data-i18n="skills.java">
+                Memahami konsep OOP ketat pada Java serta struktur dasar
+                pengembangan layanan backend menggunakan Spring Boot.
+              </p>
+            </article>
+
+            <!-- Node.js -->
+            <article
+              class="skill-card spotlight-card reveal"
+              data-category="explored"
+              style="--delay: 180ms"
+            >
+              <div class="skill-top">
+                <div class="skill-icon icon-slate">JS</div>
+                <span
+                  class="tier-pill tier-exploring"
+                  data-i18n="tier.exploring"
+                  >Dasar · Eksplorasi</span
+                >
+              </div>
+              <h3>Node.js</h3>
+              <p data-i18n="skills.node">
+                Pernah mempelajari dasar ekosistem JavaScript server-side
+                sebagai wawasan tambahan di luar stack PHP/Laravel.
+              </p>
+            </article>
+
+            <!-- QA Institution IT -->
+            <article
+              class="skill-card spotlight-card reveal"
+              data-category="core"
+              style="--delay: 240ms"
+            >
+              <div class="skill-top">
+                <div class="skill-icon icon-coral">QA</div>
+                <span class="tier-pill tier-core" data-i18n="tier.inst"
+                  >2+ Tahun · Aktif</span
+                >
+              </div>
+              <h3>IT Quality Assurance System</h3>
+              <p data-i18n="skills.qa">
+                Pengelolaan data mutu, pemeliharaan sistem informasi, dan
+                dukungan operasional IT di lembaga penjaminan mutu.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="projects.eyebrow"
+              >03 / KARYA &amp; PROYEK</span
+            >
+            <h2 class="section-title" data-i18n="projects.title">
+              Proyek Produksi &amp; Eksplorasi GIS
+            </h2>
+            <p class="section-desc" data-i18n="projects.desc">
+              Aplikasi nyata yang telah berjalan di produksi serta visualisasi
+              interaktif dari pengalaman integrasi layer ArcGIS ke website.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Project 1: Prime Asta Academy -->
+            <article class="project-card spotlight-card reveal" data-tilt>
+              <div class="project-preview preview-academy">
+                <div class="browser-chrome">
+                  <div class="chrome-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="chrome-url">https://primeastaacademy.my.id</div>
+                  <span class="live-badge"><i class="live-dot"></i> LIVE</span>
+                </div>
+                <div class="mockup-body mockup-academy">
+                  <div class="mock-nav">
+                    <div class="mock-logo">Prime Asta <span>Academy</span></div>
+                    <div class="mock-pills">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="mock-hero">
+                    <div class="mock-tag">Platform Edukasi &amp; Pelatihan</div>
+                    <div class="mock-title">
+                      Portal Akademi &amp; Manajemen Pembelajaran
+                    </div>
+                    <div class="mock-bars">
+                      <div class="m-card">
+                        <span class="m-kpi">Program</span>
+                        <span class="m-bar w-80"></span>
+                        <span class="m-bar w-50"></span>
+                      </div>
+                      <div class="m-card">
+                        <span class="m-kpi">Peserta</span>
+                        <span class="m-bar w-70 accent"></span>
+                        <span class="m-bar w-40"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-content">
                 <div class="project-meta-row">
-                  <span class="project-type gis-accent" data-i18n="projects.p3Type">Geospatial · Interactive Demo</span>
-                  <span class="project-domain">ArcGIS → Web Layer</span>
+                  <span class="project-type" data-i18n="projects.p1Type"
+                    >Web Platform · Produksi</span
+                  >
+                  <span class="project-domain">primeastaacademy.my.id</span>
                 </div>
-                <h3 data-i18n="projects.p3Title">Pemetaan Titik Lokasi ArcGIS &amp; Integrasi Layer Web</h3>
-                <p data-i18n="projects.p3Desc">
-                  Berpengalaman membuat titik koordinat (point features) pada <strong>ArcGIS</strong>, menyusun atribut spasial, lalu meng-input dan menampilkan layer peta tersebut ke dalam halaman website interaktif. Coba aktifkan/nonaktifkan layer dan klik titik pada kanvas di samping!
+                <h3>Prime Asta Academy</h3>
+                <p data-i18n="projects.p1Desc">
+                  Website utama dan sistem informasi Prime Asta Academy yang
+                  menyajikan profil akademi, program pembelajaran, dan alur
+                  layanan digital secara terstruktur dan responsif.
                 </p>
-
-                <div class="gis-controls" aria-label="Kontrol Layer Peta">
-                  <label class="layer-toggle">
-                    <input type="checkbox" checked data-layer="academic" />
-                    <span class="layer-swatch emerald"></span>
-                    <span data-i18n="gis.l1">Layer Titik Institusi</span>
-                  </label>
-                  <label class="layer-toggle">
-                    <input type="checkbox" checked data-layer="survey" />
-                    <span class="layer-swatch coral"></span>
-                    <span data-i18n="gis.l2">Layer Titik Survey Lapangan</span>
-                  </label>
-                  <label class="layer-toggle">
-                    <input type="checkbox" checked data-layer="zone" />
-                    <span class="layer-swatch amber"></span>
-                    <span data-i18n="gis.l3">Polygon Area Cakupan</span>
-                  </label>
+                <div class="tech-tags">
+                  <span>PHP</span>
+                  <span>Laravel</span>
+                  <span>MySQL</span>
+                  <span>Responsive UI</span>
                 </div>
+                <div class="project-links">
+                  <a
+                    href="https://primeastaacademy.my.id"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary"
+                  >
+                    <span data-i18n="projects.visit">Kunjungi Website</span>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                      />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
 
-                <div class="gis-inspector" id="gisInspector">
-                  <div class="inspector-head">
-                    <span class="inspector-id" id="inspId">PT-01</span>
-                    <span class="inspector-layer" id="inspLayer">Layer Institusi</span>
+            <!-- Project 2: Sistem Keuangan Prime Asta Academy -->
+            <article
+              class="project-card spotlight-card reveal"
+              data-tilt
+              style="--delay: 100ms"
+            >
+              <div class="project-preview preview-finance">
+                <div class="browser-chrome">
+                  <div class="chrome-dots">
+                    <span></span><span></span><span></span>
                   </div>
-                  <div class="inspector-name" id="inspName">Titik Kampus &amp; QA Center</div>
-                  <div class="inspector-coords" id="inspCoords">LAT -6.5994° · LNG 106.8122° · ArcGIS Point Feature</div>
+                  <div class="chrome-url">
+                    https://keuangan.primeastaacademy.my.id
+                  </div>
+                  <span class="live-badge"><i class="live-dot"></i> LIVE</span>
+                </div>
+                <div class="mockup-body mockup-finance">
+                  <div class="fin-top">
+                    <div class="fin-stat">
+                      <small>Arus Kas</small>
+                      <strong>Terkendali</strong>
+                    </div>
+                    <div class="fin-stat">
+                      <small>Laporan</small>
+                      <strong class="emerald">Real-Time</strong>
+                    </div>
+                  </div>
+                  <div class="fin-chart" aria-hidden="true">
+                    <span style="height: 44%"></span>
+                    <span style="height: 62%"></span>
+                    <span style="height: 52%"></span>
+                    <span style="height: 78%"></span>
+                    <span style="height: 68%"></span>
+                    <span style="height: 92%" class="active"></span>
+                    <span style="height: 82%"></span>
+                  </div>
+                  <div class="fin-rows">
+                    <div class="fin-row"><span></span><em></em></div>
+                    <div class="fin-row"><span></span><em></em></div>
+                  </div>
                 </div>
               </div>
 
-              <div class="gis-stage" aria-label="Peta interaktif titik lokasi ArcGIS">
-                <div class="gis-stage-bar">
-                  <span>ArcGIS Web Layer Viewer</span>
-                  <span class="gis-zoom">EPSG:4326</span>
+              <div class="project-content">
+                <div class="project-meta-row">
+                  <span class="project-type" data-i18n="projects.p2Type"
+                    >Sistem Keuangan · Produksi</span
+                  >
+                  <span class="project-domain"
+                    >keuangan.primeastaacademy.my.id</span
+                  >
                 </div>
-                <svg id="gisInteractiveMap" viewBox="0 0 520 310" fill="none">
-                  <!-- Topographic Grid -->
-                  <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
-                    <line x1="0" y1="62" x2="520" y2="62"/>
-                    <line x1="0" y1="124" x2="520" y2="124"/>
-                    <line x1="0" y1="186" x2="520" y2="186"/>
-                    <line x1="0" y1="248" x2="520" y2="248"/>
-                    <line x1="104" y1="0" x2="104" y2="310"/>
-                    <line x1="208" y1="0" x2="208" y2="310"/>
-                    <line x1="312" y1="0" x2="312" y2="310"/>
-                    <line x1="416" y1="0" x2="416" y2="310"/>
-                  </g>
-                  <!-- Terrain Roads / Rivers -->
-                  <path d="M-10 250 C 90 210, 175 240, 270 175 C 350 120, 420 138, 530 84" stroke="rgba(148,163,184,0.22)" stroke-width="2" fill="none"/>
-                  <path d="M40 -10 C 80 80, 160 110, 235 190 C 295 250, 360 270, 450 320" stroke="rgba(148,163,184,0.16)" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+                <h3 data-i18n="projects.p2Title">
+                  Sistem Keuangan Prime Asta Academy
+                </h3>
+                <p data-i18n="projects.p2Desc">
+                  Aplikasi manajemen keuangan operasional untuk pencatatan
+                  transaksi, monitoring pembayaran, pembukuan, dan rekapitulasi
+                  laporan keuangan secara akurat dan terpusat.
+                </p>
+                <div class="tech-tags">
+                  <span>PHP</span>
+                  <span>Laravel</span>
+                  <span>MySQL / PostgreSQL</span>
+                  <span>Finance Reporting</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://keuangan.primeastaacademy.my.id"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary"
+                  >
+                    <span data-i18n="projects.visit">Kunjungi Website</span>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                      />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
 
-                  <!-- Layer: Polygon Zone -->
-                  <g id="layer-zone" class="map-layer">
-                    <polygon points="118,176 232,76 382,118 352,238 178,248" fill="rgba(245,158,11,0.10)" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 4"/>
-                    <text x="190" y="232" fill="#F59E0B" font-size="10" font-family="JetBrains Mono, monospace">ZONE_BOGOR_A</text>
-                  </g>
+            <!-- Project 3: Interactive ArcGIS → Web Layer Explorer -->
+            <article
+              class="project-card project-card-wide spotlight-card reveal"
+              style="--delay: 160ms"
+            >
+              <div class="gis-explorer">
+                <div class="gis-explorer-info">
+                  <div class="project-meta-row">
+                    <span
+                      class="project-type gis-accent"
+                      data-i18n="projects.p3Type"
+                      >Geospatial · Interactive Demo</span
+                    >
+                    <span class="project-domain">ArcGIS → Web Layer</span>
+                  </div>
+                  <h3 data-i18n="projects.p3Title">
+                    Pemetaan Titik Lokasi ArcGIS &amp; Integrasi Layer Web
+                  </h3>
+                  <p data-i18n="projects.p3Desc">
+                    Berpengalaman membuat titik koordinat (point features) pada
+                    <strong>ArcGIS</strong>, menyusun atribut spasial, lalu
+                    meng-input dan menampilkan layer peta tersebut ke dalam
+                    halaman website interaktif. Coba aktifkan/nonaktifkan layer
+                    dan klik titik pada kanvas di samping!
+                  </p>
 
-                  <!-- Layer: Academic / Institution Points -->
-                  <g id="layer-academic" class="map-layer">
-                    <line x1="232" y1="118" x2="352" y2="148" stroke="rgba(16,185,129,0.4)" stroke-width="1.2"/>
-                    <g class="map-pin active" tabindex="0" role="button" aria-label="PT-01 Titik Kampus dan QA Center"
-                       data-id="PT-01" data-layer="Layer Institusi" data-name="Titik Kampus & QA Center" data-coords="LAT -6.5994° · LNG 106.8122° · ArcGIS Point Feature">
-                      <circle cx="232" cy="118" r="18" class="pin-pulse emerald"/>
-                      <circle cx="232" cy="118" r="7" fill="#10B981" stroke="#090B10" stroke-width="2"/>
-                      <text x="245" y="114" fill="#E2E8F0" font-size="11" font-family="JetBrains Mono, monospace">PT-01</text>
-                    </g>
-                    <g class="map-pin" tabindex="0" role="button" aria-label="PT-02 Gedung Layanan Data"
-                       data-id="PT-02" data-layer="Layer Institusi" data-name="Gedung Layanan Data & QA" data-coords="LAT -6.6018° · LNG 106.8156° · ArcGIS Point Feature">
-                      <circle cx="352" cy="148" r="16" class="pin-pulse emerald"/>
-                      <circle cx="352" cy="148" r="7" fill="#10B981" stroke="#090B10" stroke-width="2"/>
-                      <text x="365" y="144" fill="#E2E8F0" font-size="11" font-family="JetBrains Mono, monospace">PT-02</text>
-                    </g>
-                  </g>
+                  <div class="gis-controls" aria-label="Kontrol Layer Peta">
+                    <label class="layer-toggle">
+                      <input type="checkbox" checked data-layer="academic" />
+                      <span class="layer-swatch emerald"></span>
+                      <span data-i18n="gis.l1">Layer Titik Institusi</span>
+                    </label>
+                    <label class="layer-toggle">
+                      <input type="checkbox" checked data-layer="survey" />
+                      <span class="layer-swatch coral"></span>
+                      <span data-i18n="gis.l2"
+                        >Layer Titik Survey Lapangan</span
+                      >
+                    </label>
+                    <label class="layer-toggle">
+                      <input type="checkbox" checked data-layer="zone" />
+                      <span class="layer-swatch amber"></span>
+                      <span data-i18n="gis.l3">Polygon Area Cakupan</span>
+                    </label>
+                  </div>
 
-                  <!-- Layer: Field Survey Points -->
-                  <g id="layer-survey" class="map-layer">
-                    <polyline points="136,184 268,204 422,94" stroke="rgba(255,77,61,0.38)" stroke-width="1.2" stroke-dasharray="3 3"/>
-                    <g class="map-pin" tabindex="0" role="button" aria-label="SV-01 Titik Lokasi Barat"
-                       data-id="SV-01" data-layer="Layer Survey Lapangan" data-name="Titik Pemetaan Sektor Barat" data-coords="LAT -6.5941° · LNG 106.7985° · GeoJSON Web Layer">
-                      <circle cx="136" cy="184" r="15" class="pin-pulse coral"/>
-                      <circle cx="136" cy="184" r="6.5" fill="#FF4D3D" stroke="#090B10" stroke-width="2"/>
-                      <text x="148" y="180" fill="#FCA5A5" font-size="11" font-family="JetBrains Mono, monospace">SV-01</text>
+                  <div class="gis-inspector" id="gisInspector">
+                    <div class="inspector-head">
+                      <span class="inspector-id" id="inspId">PT-01</span>
+                      <span class="inspector-layer" id="inspLayer"
+                        >Layer Institusi</span
+                      >
+                    </div>
+                    <div class="inspector-name" id="inspName">
+                      Titik Kampus &amp; QA Center
+                    </div>
+                    <div class="inspector-coords" id="inspCoords">
+                      LAT -6.5994° · LNG 106.8122° · ArcGIS Point Feature
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="gis-stage"
+                  aria-label="Peta interaktif titik lokasi ArcGIS"
+                >
+                  <div class="gis-stage-bar">
+                    <span>ArcGIS Web Layer Viewer</span>
+                    <span class="gis-zoom">EPSG:4326</span>
+                  </div>
+                  <svg id="gisInteractiveMap" viewBox="0 0 520 310" fill="none">
+                    <!-- Topographic Grid -->
+                    <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
+                      <line x1="0" y1="62" x2="520" y2="62" />
+                      <line x1="0" y1="124" x2="520" y2="124" />
+                      <line x1="0" y1="186" x2="520" y2="186" />
+                      <line x1="0" y1="248" x2="520" y2="248" />
+                      <line x1="104" y1="0" x2="104" y2="310" />
+                      <line x1="208" y1="0" x2="208" y2="310" />
+                      <line x1="312" y1="0" x2="312" y2="310" />
+                      <line x1="416" y1="0" x2="416" y2="310" />
                     </g>
-                    <g class="map-pin" tabindex="0" role="button" aria-label="SV-02 Titik Lokasi Selatan"
-                       data-id="SV-02" data-layer="Layer Survey Lapangan" data-name="Titik Validasi Lapangan" data-coords="LAT -6.6085° · LNG 106.8090° · GeoJSON Web Layer">
-                      <circle cx="268" cy="204" r="15" class="pin-pulse coral"/>
-                      <circle cx="268" cy="204" r="6.5" fill="#FF4D3D" stroke="#090B10" stroke-width="2"/>
-                      <text x="280" y="200" fill="#FCA5A5" font-size="11" font-family="JetBrains Mono, monospace">SV-02</text>
+                    <!-- Terrain Roads / Rivers -->
+                    <path
+                      d="M-10 250 C 90 210, 175 240, 270 175 C 350 120, 420 138, 530 84"
+                      stroke="rgba(148,163,184,0.22)"
+                      stroke-width="2"
+                      fill="none"
+                    />
+                    <path
+                      d="M40 -10 C 80 80, 160 110, 235 190 C 295 250, 360 270, 450 320"
+                      stroke="rgba(148,163,184,0.16)"
+                      stroke-width="1.5"
+                      stroke-dasharray="5 5"
+                      fill="none"
+                    />
+
+                    <!-- Layer: Polygon Zone -->
+                    <g id="layer-zone" class="map-layer">
+                      <polygon
+                        points="118,176 232,76 382,118 352,238 178,248"
+                        fill="rgba(245,158,11,0.10)"
+                        stroke="#F59E0B"
+                        stroke-width="1.5"
+                        stroke-dasharray="6 4"
+                      />
+                      <text
+                        x="190"
+                        y="232"
+                        fill="#F59E0B"
+                        font-size="10"
+                        font-family="JetBrains Mono, monospace"
+                      >
+                        ZONE_BOGOR_A
+                      </text>
                     </g>
-                    <g class="map-pin" tabindex="0" role="button" aria-label="SV-03 Titik Lokasi Timur"
-                       data-id="SV-03" data-layer="Layer Survey Lapangan" data-name="Titik Ekspor Layer Web" data-coords="LAT -6.5910° · LNG 106.8240° · GeoJSON Web Layer">
-                      <circle cx="422" cy="94" r="15" class="pin-pulse coral"/>
-                      <circle cx="422" cy="94" r="6.5" fill="#FF4D3D" stroke="#090B10" stroke-width="2"/>
-                      <text x="434" y="90" fill="#FCA5A5" font-size="11" font-family="JetBrains Mono, monospace">SV-03</text>
+
+                    <!-- Layer: Academic / Institution Points -->
+                    <g id="layer-academic" class="map-layer">
+                      <line
+                        x1="232"
+                        y1="118"
+                        x2="352"
+                        y2="148"
+                        stroke="rgba(16,185,129,0.4)"
+                        stroke-width="1.2"
+                      />
+                      <g
+                        class="map-pin active"
+                        tabindex="0"
+                        role="button"
+                        aria-label="PT-01 Titik Kampus dan QA Center"
+                        data-id="PT-01"
+                        data-layer="Layer Institusi"
+                        data-name="Titik Kampus & QA Center"
+                        data-coords="LAT -6.5994° · LNG 106.8122° · ArcGIS Point Feature"
+                      >
+                        <circle
+                          cx="232"
+                          cy="118"
+                          r="18"
+                          class="pin-pulse emerald"
+                        />
+                        <circle
+                          cx="232"
+                          cy="118"
+                          r="7"
+                          fill="#10B981"
+                          stroke="#090B10"
+                          stroke-width="2"
+                        />
+                        <text
+                          x="245"
+                          y="114"
+                          fill="#E2E8F0"
+                          font-size="11"
+                          font-family="JetBrains Mono, monospace"
+                        >
+                          PT-01
+                        </text>
+                      </g>
+                      <g
+                        class="map-pin"
+                        tabindex="0"
+                        role="button"
+                        aria-label="PT-02 Gedung Layanan Data"
+                        data-id="PT-02"
+                        data-layer="Layer Institusi"
+                        data-name="Gedung Layanan Data & QA"
+                        data-coords="LAT -6.6018° · LNG 106.8156° · ArcGIS Point Feature"
+                      >
+                        <circle
+                          cx="352"
+                          cy="148"
+                          r="16"
+                          class="pin-pulse emerald"
+                        />
+                        <circle
+                          cx="352"
+                          cy="148"
+                          r="7"
+                          fill="#10B981"
+                          stroke="#090B10"
+                          stroke-width="2"
+                        />
+                        <text
+                          x="365"
+                          y="144"
+                          fill="#E2E8F0"
+                          font-size="11"
+                          font-family="JetBrains Mono, monospace"
+                        >
+                          PT-02
+                        </text>
+                      </g>
                     </g>
-                  </g>
-                </svg>
+
+                    <!-- Layer: Field Survey Points -->
+                    <g id="layer-survey" class="map-layer">
+                      <polyline
+                        points="136,184 268,204 422,94"
+                        stroke="rgba(255,77,61,0.38)"
+                        stroke-width="1.2"
+                        stroke-dasharray="3 3"
+                      />
+                      <g
+                        class="map-pin"
+                        tabindex="0"
+                        role="button"
+                        aria-label="SV-01 Titik Lokasi Barat"
+                        data-id="SV-01"
+                        data-layer="Layer Survey Lapangan"
+                        data-name="Titik Pemetaan Sektor Barat"
+                        data-coords="LAT -6.5941° · LNG 106.7985° · GeoJSON Web Layer"
+                      >
+                        <circle
+                          cx="136"
+                          cy="184"
+                          r="15"
+                          class="pin-pulse coral"
+                        />
+                        <circle
+                          cx="136"
+                          cy="184"
+                          r="6.5"
+                          fill="#FF4D3D"
+                          stroke="#090B10"
+                          stroke-width="2"
+                        />
+                        <text
+                          x="148"
+                          y="180"
+                          fill="#FCA5A5"
+                          font-size="11"
+                          font-family="JetBrains Mono, monospace"
+                        >
+                          SV-01
+                        </text>
+                      </g>
+                      <g
+                        class="map-pin"
+                        tabindex="0"
+                        role="button"
+                        aria-label="SV-02 Titik Lokasi Selatan"
+                        data-id="SV-02"
+                        data-layer="Layer Survey Lapangan"
+                        data-name="Titik Validasi Lapangan"
+                        data-coords="LAT -6.6085° · LNG 106.8090° · GeoJSON Web Layer"
+                      >
+                        <circle
+                          cx="268"
+                          cy="204"
+                          r="15"
+                          class="pin-pulse coral"
+                        />
+                        <circle
+                          cx="268"
+                          cy="204"
+                          r="6.5"
+                          fill="#FF4D3D"
+                          stroke="#090B10"
+                          stroke-width="2"
+                        />
+                        <text
+                          x="280"
+                          y="200"
+                          fill="#FCA5A5"
+                          font-size="11"
+                          font-family="JetBrains Mono, monospace"
+                        >
+                          SV-02
+                        </text>
+                      </g>
+                      <g
+                        class="map-pin"
+                        tabindex="0"
+                        role="button"
+                        aria-label="SV-03 Titik Lokasi Timur"
+                        data-id="SV-03"
+                        data-layer="Layer Survey Lapangan"
+                        data-name="Titik Ekspor Layer Web"
+                        data-coords="LAT -6.5910° · LNG 106.8240° · GeoJSON Web Layer"
+                      >
+                        <circle
+                          cx="422"
+                          cy="94"
+                          r="15"
+                          class="pin-pulse coral"
+                        />
+                        <circle
+                          cx="422"
+                          cy="94"
+                          r="6.5"
+                          fill="#FF4D3D"
+                          stroke="#090B10"
+                          stroke-width="2"
+                        />
+                        <text
+                          x="434"
+                          y="90"
+                          fill="#FCA5A5"
+                          font-size="11"
+                          font-family="JetBrains Mono, monospace"
+                        >
+                          SV-03
+                        </text>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE TIMELINE SECTION -->
+      <section id="experience" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="exp.eyebrow"
+              >04 / PERJALANAN KARIR</span
+            >
+            <h2 class="section-title" data-i18n="exp.title">
+              Pengalaman Profesional &amp; Kontribusi
+            </h2>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item reveal">
+              <div class="timeline-marker active"></div>
+              <div class="timeline-card spotlight-card">
+                <div class="timeline-top">
+                  <span class="timeline-period" data-i18n="exp.e1Period"
+                    >2+ Tahun · Menuju Tahun ke-3 (Sekarang)</span
+                  >
+                  <span class="timeline-badge current" data-i18n="exp.current"
+                    >Aktif Saat Ini</span
+                  >
+                </div>
+                <h3>Staff IT — Quality Assurance Institution</h3>
+                <div class="timeline-org">Universitas Pakuan</div>
+                <p data-i18n="exp.e1Desc">
+                  Bertanggung jawab atas dukungan teknis, pengelolaan dan
+                  pemeliharaan sistem informasi penjaminan mutu institusi,
+                  pengelolaan basis data operasional, serta memastikan keandalan
+                  layanan digital di lingkungan Quality Assurance Institution
+                  Universitas Pakuan.
+                </p>
+                <div class="tech-tags">
+                  <span>IT Operations</span>
+                  <span>Quality Assurance Institution</span>
+                  <span>Database Management</span>
+                  <span>Web Systems</span>
+                </div>
               </div>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- EXPERIENCE TIMELINE SECTION -->
-    <section id="experience" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="exp.eyebrow">04 / PERJALANAN KARIR</span>
-          <h2 class="section-title" data-i18n="exp.title">Pengalaman Profesional &amp; Kontribusi</h2>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-item reveal">
-            <div class="timeline-marker active"></div>
-            <div class="timeline-card spotlight-card">
-              <div class="timeline-top">
-                <span class="timeline-period" data-i18n="exp.e1Period">2+ Tahun · Menuju Tahun ke-3 (Sekarang)</span>
-                <span class="timeline-badge current" data-i18n="exp.current">Aktif Saat Ini</span>
+            <div class="timeline-item reveal" style="--delay: 100ms">
+              <div class="timeline-marker"></div>
+              <div class="timeline-card spotlight-card">
+                <div class="timeline-top">
+                  <span class="timeline-period" data-i18n="exp.e2Period"
+                    >Proyek Produksi</span
+                  >
+                  <span class="timeline-badge">PHP · Laravel</span>
+                </div>
+                <h3 data-i18n="exp.e2Title">
+                  Fullstack Web Developer — Prime Asta Academy
+                </h3>
+                <div class="timeline-org">
+                  primeastaacademy.my.id &amp; keuangan.primeastaacademy.my.id
+                </div>
+                <p data-i18n="exp.e2Desc">
+                  Merancang, mengembangkan, dan men-deploy dua aplikasi produksi
+                  utama: portal utama Prime Asta Academy serta sistem keuangan
+                  terintegrasi dengan basis data relasional untuk operasional
+                  harian.
+                </p>
+                <div class="tech-tags">
+                  <span>PHP</span>
+                  <span>Laravel</span>
+                  <span>MySQL</span>
+                  <span>PostgreSQL</span>
+                </div>
               </div>
-              <h3>Staff IT — Quality Assurance Institution</h3>
-              <div class="timeline-org">Universitas Pakuan</div>
-              <p data-i18n="exp.e1Desc">
-                Bertanggung jawab atas dukungan teknis, pengelolaan dan pemeliharaan sistem informasi penjaminan mutu institusi, pengelolaan basis data operasional, serta memastikan keandalan layanan digital di lingkungan Quality Assurance Institution Universitas Pakuan.
+            </div>
+
+            <div class="timeline-item reveal" style="--delay: 180ms">
+              <div class="timeline-marker"></div>
+              <div class="timeline-card spotlight-card">
+                <div class="timeline-top">
+                  <span class="timeline-period" data-i18n="exp.e3Period"
+                    >Pengalaman Spasial</span
+                  >
+                  <span class="timeline-badge">GIS · Web Integration</span>
+                </div>
+                <h3 data-i18n="exp.e3Title">
+                  Pemetaan Titik Lokasi ArcGIS &amp; Web Layer Integration
+                </h3>
+                <div class="timeline-org" data-i18n="exp.e3Org">
+                  Proyek Pemetaan Berbasis Web
+                </div>
+                <p data-i18n="exp.e3Desc">
+                  Mengolah dan memetakan titik point lokasi menggunakan ArcGIS,
+                  lalu melakukan konversi serta input layer spasial agar dapat
+                  ditampilkan dan diakses secara interaktif melalui website.
+                </p>
+                <div class="tech-tags">
+                  <span>ArcGIS</span>
+                  <span>Point Mapping</span>
+                  <span>Spatial Layer</span>
+                  <span>Web Integration</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS SECTION -->
+      <section id="certifications" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="certs.eyebrow"
+              >05 / KREDENSIAL &amp; SERTIFIKASI</span
+            >
+            <h2 class="section-title" data-i18n="certs.title">
+              Sertifikasi &amp; Pembelajaran Berkelanjutan
+            </h2>
+          </div>
+
+          <div class="certs-grid">
+            <!-- Microsoft MTA -->
+            <article class="cert-card cert-mta spotlight-card reveal" data-tilt>
+              <div class="cert-shine" aria-hidden="true"></div>
+              <div class="cert-head">
+                <div class="cert-logo mta-logo" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <span class="cert-pill amber">Microsoft Certified</span>
+              </div>
+              <h3>Microsoft Technology Associate (MTA)</h3>
+              <p class="cert-issuer">Microsoft</p>
+              <p class="cert-desc" data-i18n="certs.mtaDesc">
+                Sertifikasi resmi dari Microsoft yang memvalidasi fondasi teknis
+                di bidang pengembangan perangkat lunak, basis data, dan
+                teknologi informasi inti.
               </p>
-              <div class="tech-tags">
-                <span>IT Operations</span>
-                <span>Quality Assurance Institution</span>
-                <span>Database Management</span>
-                <span>Web Systems</span>
+              <div class="cert-foot">
+                <span class="verified-tag">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span data-i18n="certs.verified"
+                    >Kredensial Terverifikasi</span
+                  >
+                </span>
               </div>
-            </div>
-          </div>
+            </article>
 
-          <div class="timeline-item reveal" style="--delay: 100ms">
-            <div class="timeline-marker"></div>
-            <div class="timeline-card spotlight-card">
-              <div class="timeline-top">
-                <span class="timeline-period" data-i18n="exp.e2Period">Proyek Produksi</span>
-                <span class="timeline-badge">PHP · Laravel</span>
+            <!-- Codepolitan -->
+            <article
+              class="cert-card cert-codepolitan spotlight-card reveal"
+              data-tilt
+              style="--delay: 100ms"
+            >
+              <div class="cert-shine" aria-hidden="true"></div>
+              <div class="cert-head">
+                <div class="cert-logo cp-logo" aria-hidden="true">
+                  &lt;/&gt;
+                </div>
+                <span class="cert-pill emerald">Multiple Certificates</span>
               </div>
-              <h3 data-i18n="exp.e2Title">Fullstack Web Developer — Prime Asta Academy</h3>
-              <div class="timeline-org">primeastaacademy.my.id &amp; keuangan.primeastaacademy.my.id</div>
-              <p data-i18n="exp.e2Desc">
-                Merancang, mengembangkan, dan men-deploy dua aplikasi produksi utama: portal utama Prime Asta Academy serta sistem keuangan terintegrasi dengan basis data relasional untuk operasional harian.
+              <h3 data-i18n="certs.cpTitle">
+                Sertifikasi Pengembangan Web Codepolitan
+              </h3>
+              <p class="cert-issuer">Codepolitan</p>
+              <p class="cert-desc" data-i18n="certs.cpDesc">
+                Beberapa sertifikat kelulusan kelas pemrograman terstruktur dari
+                Codepolitan yang memperkuat praktik langsung di PHP, Laravel,
+                basis data, dan pengembangan web modern.
               </p>
-              <div class="tech-tags">
-                <span>PHP</span>
-                <span>Laravel</span>
-                <span>MySQL</span>
-                <span>PostgreSQL</span>
+              <div class="cert-foot">
+                <span class="verified-tag">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span data-i18n="certs.verified"
+                    >Kredensial Terverifikasi</span
+                  >
+                </span>
               </div>
-            </div>
+            </article>
           </div>
+        </div>
+      </section>
 
-          <div class="timeline-item reveal" style="--delay: 180ms">
-            <div class="timeline-marker"></div>
-            <div class="timeline-card spotlight-card">
-              <div class="timeline-top">
-                <span class="timeline-period" data-i18n="exp.e3Period">Pengalaman Spasial</span>
-                <span class="timeline-badge">GIS · Web Integration</span>
-              </div>
-              <h3 data-i18n="exp.e3Title">Pemetaan Titik Lokasi ArcGIS &amp; Web Layer Integration</h3>
-              <div class="timeline-org" data-i18n="exp.e3Org">Proyek Pemetaan Berbasis Web</div>
-              <p data-i18n="exp.e3Desc">
-                Mengolah dan memetakan titik point lokasi menggunakan ArcGIS, lalu melakukan konversi serta input layer spasial agar dapat ditampilkan dan diakses secara interaktif melalui website.
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section contact-section">
+        <div class="container">
+          <div class="contact-shell spotlight-card reveal">
+            <div class="contact-glow" aria-hidden="true"></div>
+            <div class="contact-content">
+              <span class="eyebrow" data-i18n="contact.eyebrow"
+                >06 / TERHUBUNG</span
+              >
+              <h2 class="section-title" data-i18n="contact.title">
+                Punya Proyek Web, Laravel, atau Diskusi Teknis?
+              </h2>
+              <p class="contact-desc" data-i18n="contact.desc">
+                Saya selalu terbuka untuk kolaborasi proyek web, diskusi
+                arsitektur Laravel &amp; database, maupun peluang profesional
+                baru. Hubungi saya langsung melalui platform di bawah ini.
               </p>
-              <div class="tech-tags">
-                <span>ArcGIS</span>
-                <span>Point Mapping</span>
-                <span>Spatial Layer</span>
-                <span>Web Integration</span>
-              </div>
+            </div>
+
+            <div class="contact-cards">
+              <a
+                href="https://www.linkedin.com/in/abdullah-akbar-878907171"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card"
+              >
+                <div class="contact-icon linkedin">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                    />
+                  </svg>
+                </div>
+                <div class="contact-info">
+                  <strong>LinkedIn</strong>
+                  <span>abdullah-akbar-878907171</span>
+                </div>
+                <span class="contact-arrow">↗</span>
+              </a>
+
+              <a
+                href="https://github.com/abdullahakbar419"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card"
+              >
+                <div class="contact-icon github">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+                    />
+                  </svg>
+                </div>
+                <div class="contact-info">
+                  <strong>GitHub</strong>
+                  <span>github.com/abdullahakbar419</span>
+                </div>
+                <span class="contact-arrow">↗</span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/abdullahakbar_27/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card"
+              >
+                <div class="contact-icon instagram">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
+                    />
+                  </svg>
+                </div>
+                <div class="contact-info">
+                  <strong>Instagram</strong>
+                  <span>@abdullahakbar_27</span>
+                </div>
+                <span class="contact-arrow">↗</span>
+              </a>
+
+              <button
+                type="button"
+                class="contact-card copy-card"
+                id="copyProfileBtn"
+              >
+                <div class="contact-icon copy-ico">
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path
+                      d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                    />
+                  </svg>
+                </div>
+                <div class="contact-info">
+                  <strong data-i18n="contact.copyTitle"
+                    >Salin Ringkasan Kontak</strong
+                  >
+                  <span data-i18n="contact.copySub"
+                    >LinkedIn, GitHub &amp; Instagram sekaligus</span
+                  >
+                </div>
+                <span class="contact-arrow">⌘</span>
+              </button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- CERTIFICATIONS SECTION -->
-    <section id="certifications" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="certs.eyebrow">05 / KREDENSIAL &amp; SERTIFIKASI</span>
-          <h2 class="section-title" data-i18n="certs.title">Sertifikasi &amp; Pembelajaran Berkelanjutan</h2>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <strong>Abdullah Akbar</strong>
+          <span data-i18n="footer.role"
+            >PHP &amp; Laravel Developer · Staff IT Universitas Pakuan</span
+          >
         </div>
-
-        <div class="certs-grid">
-          <!-- Microsoft MTA -->
-          <article class="cert-card cert-mta spotlight-card reveal" data-tilt>
-            <div class="cert-shine" aria-hidden="true"></div>
-            <div class="cert-head">
-              <div class="cert-logo mta-logo" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
-              <span class="cert-pill amber">Microsoft Certified</span>
-            </div>
-            <h3>Microsoft Technology Associate (MTA)</h3>
-            <p class="cert-issuer">Microsoft</p>
-            <p class="cert-desc" data-i18n="certs.mtaDesc">
-              Sertifikasi resmi dari Microsoft yang memvalidasi fondasi teknis di bidang pengembangan perangkat lunak, basis data, dan teknologi informasi inti.
-            </p>
-            <div class="cert-foot">
-              <span class="verified-tag">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="certs.verified">Kredensial Terverifikasi</span>
-              </span>
-            </div>
-          </article>
-
-          <!-- Codepolitan -->
-          <article class="cert-card cert-codepolitan spotlight-card reveal" data-tilt style="--delay: 100ms">
-            <div class="cert-shine" aria-hidden="true"></div>
-            <div class="cert-head">
-              <div class="cert-logo cp-logo" aria-hidden="true">&lt;/&gt;</div>
-              <span class="cert-pill emerald">Multiple Certificates</span>
-            </div>
-            <h3 data-i18n="certs.cpTitle">Sertifikasi Pengembangan Web Codepolitan</h3>
-            <p class="cert-issuer">Codepolitan</p>
-            <p class="cert-desc" data-i18n="certs.cpDesc">
-              Beberapa sertifikat kelulusan kelas pemrograman terstruktur dari Codepolitan yang memperkuat praktik langsung di PHP, Laravel, basis data, dan pengembangan web modern.
-            </p>
-            <div class="cert-foot">
-              <span class="verified-tag">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="certs.verified">Kredensial Terverifikasi</span>
-              </span>
-            </div>
-          </article>
+        <div class="footer-right">
+          <span class="footer-copy"
+            >&copy; <span id="yearNow">2026</span> Abdullah Akbar.</span
+          >
+          <a href="#hero" class="back-top" aria-label="Kembali ke atas"
+            >↑ Top</a
+          >
         </div>
       </div>
-    </section>
+    </footer>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="section contact-section">
-      <div class="container">
-        <div class="contact-shell spotlight-card reveal">
-          <div class="contact-glow" aria-hidden="true"></div>
-          <div class="contact-content">
-            <span class="eyebrow" data-i18n="contact.eyebrow">06 / TERHUBUNG</span>
-            <h2 class="section-title" data-i18n="contact.title">Punya Proyek Web, Laravel, atau Diskusi Teknis?</h2>
-            <p class="contact-desc" data-i18n="contact.desc">
-              Saya selalu terbuka untuk kolaborasi proyek web, diskusi arsitektur Laravel &amp; database, maupun peluang profesional baru. Hubungi saya langsung melalui platform di bawah ini.
-            </p>
-          </div>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-          <div class="contact-cards">
-            <a href="https://www.linkedin.com/in/abdullah-akbar-878907171" target="_blank" rel="noopener noreferrer" class="contact-card">
-              <div class="contact-icon linkedin">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </div>
-              <div class="contact-info">
-                <strong>LinkedIn</strong>
-                <span>abdullah-akbar-878907171</span>
-              </div>
-              <span class="contact-arrow">↗</span>
-            </a>
-
-            <a href="https://github.com/abdullahakbar419" target="_blank" rel="noopener noreferrer" class="contact-card">
-              <div class="contact-icon github">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </div>
-              <div class="contact-info">
-                <strong>GitHub</strong>
-                <span>github.com/abdullahakbar419</span>
-              </div>
-              <span class="contact-arrow">↗</span>
-            </a>
-
-            <a href="https://www.instagram.com/abdullahakbar_27/" target="_blank" rel="noopener noreferrer" class="contact-card">
-              <div class="contact-icon instagram">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-              </div>
-              <div class="contact-info">
-                <strong>Instagram</strong>
-                <span>@abdullahakbar_27</span>
-              </div>
-              <span class="contact-arrow">↗</span>
-            </a>
-
-            <button type="button" class="contact-card copy-card" id="copyProfileBtn">
-              <div class="contact-icon copy-ico">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              </div>
-              <div class="contact-info">
-                <strong data-i18n="contact.copyTitle">Salin Ringkasan Kontak</strong>
-                <span data-i18n="contact.copySub">LinkedIn, GitHub &amp; Instagram sekaligus</span>
-              </div>
-              <span class="contact-arrow">⌘</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Abdullah Akbar</strong>
-        <span data-i18n="footer.role">PHP &amp; Laravel Developer · Staff IT Universitas Pakuan</span>
-      </div>
-      <div class="footer-right">
-        <span class="footer-copy">&copy; <span id="yearNow">2026</span> Abdullah Akbar.</span>
-        <a href="#hero" class="back-top" aria-label="Kembali ke atas">↑ Top</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="assets/js/main.js"></script>
-</body>
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>
